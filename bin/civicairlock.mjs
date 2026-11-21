@@ -2,10 +2,13 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { listPolicies, loadPolicyById } from "../lib/policy-loader.mjs";
 import { buildAuditReceipt, verifyFileAuto } from "../lib/receipt.mjs";
 import { startMcpAirlockProxy } from "../adapters/mcp-proxy.mjs";
 import { startArbiterServer, DEFAULT_ARBITER_PORT, DEFAULT_STATE_DIR } from "../arbiter/server.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
 
 const args = process.argv.slice(2);
 const cmd = args[0] || "help";
@@ -101,13 +104,37 @@ if (cmd === "arbiter") {
   console.log(`Exported tamper-evident Audit Receipt -> ${outFile}`);
   console.log(`Receipt SHA-256: ${receipt.receipt_hash} (${receipt.summary.total_events} events, verified=${receipt.raw_audit_verified})`);
   process.exit(0);
+} else if (cmd === "claude-config") {
+  const profile = getFlag("--profile", "ngo-beneficiary-pii");
+  const workspace = path.resolve(getFlag("--workspace", path.join(os.homedir(), "Documents")));
+  const stateDir = path.resolve(getFlag("--dir", DEFAULT_STATE_DIR));
+  loadPolicyById(profile); // validate profile exists
+  const snippet = {
+    mcpServers: {
+      "civicairlock-filesystem": {
+        command: process.execPath,
+        args: [
+          __filename,
+          "mcp",
+          "--profile", profile,
+          "--workspace", workspace,
+          "--dir", stateDir,
+          "--",
+          "npx", "-y", "@modelcontextprotocol/server-filesystem", workspace,
+        ],
+      },
+    },
+  };
+  console.log(JSON.stringify(snippet, null, 2));
+  process.exit(0);
 } else {
   console.log(`CivicAirlock Commons CLI (v0.1.0) — Shared Local AI Agent Safety & Audit Infrastructure
 
 Commands:
   civicairlock policies                                   List shared community policy packs
   civicairlock init --profile <id> [--dir <path>]         Initialize isolated local state (~/.civicairlock)
-  civicairlock arbiter [--port 8791] [--dir <path>]       Start accessible plain-language veto UI
+  civicairlock claude-config --profile <id> --workspace <dir>  Print ready-to-paste Claude Desktop / Cursor MCP config
+  civicairlock arbiter [--port 8791] [--dir <path>]       Start accessible plain-language veto & live scope UI
   civicairlock mcp --profile <id> --goal "<task>" -- <cmd> Wrap any stdio MCP server behind CivicAirlock
   civicairlock export-receipt --audit <f> --out <f>       Export privacy-preserving Audit Receipt JSON
   civicairlock verify <audit.jsonl | receipt.json>        Cryptographically verify an audit log or receipt

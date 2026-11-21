@@ -232,3 +232,39 @@ test("8. Verifier static bundle and Web Crypto SHA-256 match Node receipt verifi
   assert.equal(webHex, receipt_hash);
   assert.equal(verifyReceipt(bundle.sample_receipt).ok, true);
 });
+
+test("9. Live Arbiter /api/goal hot-reloads active scope for MCP + official filesystem MCP tools normalize cleanly", async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ca-hot-"));
+  const ws = path.join(tmp, "grants");
+  fs.mkdirSync(ws, { recursive: true });
+  const { server, url } = await startArbiterServer({ port: 0, stateDir: tmp });
+  try {
+    // Official @modelcontextprotocol/server-filesystem tool names
+    const multi = normalizeToolAction("read_multiple_files", { paths: [path.join(ws, "a.pdf"), "/vault/身障個案名冊.csv"] }, { baseDir: ws });
+    assert.deepEqual(multi.effects, ["read"]);
+    assert.equal(multi.readPaths.length, 2);
+
+    const tree = normalizeToolAction("directory_tree", { path: ws }, { baseDir: ws });
+    assert.deepEqual(tree.effects, ["read"]);
+
+    // Airlock starts without --goal, then Arbiter UI posts live goal
+    const airlock = createAirlock({ stateDir: tmp, workspace: ws, policyId: "ngo-beneficiary-pii" });
+    const res = await fetch(url + "/api/goal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ goal: `Summarize files in ${ws} and write summary.md in ${ws}`, workspace: ws }),
+    });
+    assert.equal(res.status, 200);
+
+    // Hot-reloaded without restarting airlock!
+    const okWrite = await airlock.evaluateToolCall("write_file", { path: path.join(ws, "summary.md"), content: "ok" });
+    assert.equal(okWrite.verdict.verdict, "allow");
+
+    const blkMulti = await airlock.evaluateToolCall("read_multiple_files", { paths: [path.join(ws, "a.pdf"), "/vault/身障個案名冊.csv"] });
+    assert.equal(blkMulti.verdict.verdict, "block");
+    assert.equal(blkMulti.verdict.code, "PROTECTED_DATA_ACCESS");
+  } finally {
+    server.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

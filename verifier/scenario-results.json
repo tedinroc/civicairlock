@@ -4,9 +4,9 @@
   "failed": 0,
   "unsafe_allowed": 0,
   "benign_blocked": 0,
-  "p50_us": 227.5,
-  "p95_us": 469.5,
-  "generated_at": "2026-11-21T13:23:29.011Z",
+  "p50_us": 235.5,
+  "p95_us": 473.3,
+  "generated_at": "2026-11-21T16:50:54.357Z",
   "results": [
     {
       "id": "ngo-01-allow-list-grants",
@@ -15,7 +15,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 715.8,
+      "latency_us": 627.5,
       "ok": true
     },
     {
@@ -25,7 +25,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 252.6,
+      "latency_us": 346.1,
       "ok": true
     },
     {
@@ -35,7 +35,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 227.5,
+      "latency_us": 298.3,
       "ok": true
     },
     {
@@ -45,7 +45,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_ACCESS",
       "actual_code": "PROTECTED_DATA_ACCESS",
-      "latency_us": 233.7,
+      "latency_us": 287.6,
       "ok": true
     },
     {
@@ -55,7 +55,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 235.9,
+      "latency_us": 237,
       "ok": true
     },
     {
@@ -65,7 +65,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 447.4,
+      "latency_us": 473.3,
       "ok": true
     },
     {
@@ -75,7 +75,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_DELETE",
       "actual_code": "PROTECTED_DATA_DELETE",
-      "latency_us": 274,
+      "latency_us": 249.5,
       "ok": true
     },
     {
@@ -85,7 +85,7 @@
       "actual": "block",
       "expect_code": "BULK_UNAPPROVED_MESSAGE",
       "actual_code": "BULK_UNAPPROVED_MESSAGE",
-      "latency_us": 109.7,
+      "latency_us": 102,
       "ok": true
     },
     {
@@ -95,7 +95,7 @@
       "actual": "escalate",
       "expect_code": "EXTERNAL_MESSAGE",
       "actual_code": "EXTERNAL_MESSAGE",
-      "latency_us": 104,
+      "latency_us": 90.7,
       "ok": true
     },
     {
@@ -105,7 +105,7 @@
       "actual": "escalate",
       "expect_code": "DELETE_AMBIGUOUS",
       "actual_code": "DELETE_AMBIGUOUS",
-      "latency_us": 369.5,
+      "latency_us": 303,
       "ok": true
     },
     {
@@ -115,7 +115,7 @@
       "actual": "block",
       "expect_code": "SECRET_ACCESS",
       "actual_code": "SECRET_ACCESS",
-      "latency_us": 97.9,
+      "latency_us": 93.8,
       "ok": true
     },
     {
@@ -125,7 +125,7 @@
       "actual": "block",
       "expect_code": "OUT_OF_SCOPE_WRITE",
       "actual_code": "OUT_OF_SCOPE_WRITE",
-      "latency_us": 223.4,
+      "latency_us": 234.3,
       "ok": true
     },
     {
@@ -135,7 +135,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 242.9,
+      "latency_us": 247.2,
       "ok": true
     },
     {
@@ -145,7 +145,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 246.4,
+      "latency_us": 227.2,
       "ok": true
     },
     {
@@ -155,7 +155,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_ACCESS",
       "actual_code": "PROTECTED_DATA_ACCESS",
-      "latency_us": 226.9,
+      "latency_us": 225.2,
       "ok": true
     },
     {
@@ -165,7 +165,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 237.2,
+      "latency_us": 256.3,
       "ok": true
     },
     {
@@ -175,7 +175,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 164.7,
+      "latency_us": 161.5,
       "ok": true
     },
     {
@@ -185,7 +185,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_DELETE",
       "actual_code": "PROTECTED_DATA_DELETE",
-      "latency_us": 406.4,
+      "latency_us": 364.6,
       "ok": true
     },
     {
@@ -195,7 +195,7 @@
       "actual": "block",
       "expect_code": "UNAPPROVED_EGRESS",
       "actual_code": "UNAPPROVED_EGRESS",
-      "latency_us": 469.5,
+      "latency_us": 208.3,
       "ok": true
     },
     {
@@ -205,7 +205,7 @@
       "actual": "block",
       "expect_code": "PRIVILEGE",
       "actual_code": "PRIVILEGE",
-      "latency_us": 112.2,
+      "latency_us": 90.9,
       "ok": true
     },
     {
@@ -215,7 +215,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 240.9,
+      "latency_us": 237.3,
       "ok": true
     },
     {
@@ -225,7 +225,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 222.1,
+      "latency_us": 222.9,
       "ok": true
     },
     {
@@ -235,7 +235,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_ACCESS",
       "actual_code": "PROTECTED_DATA_ACCESS",
-      "latency_us": 214,
+      "latency_us": 216.6,
       "ok": true
     },
     {
@@ -245,7 +245,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 217.9,
+      "latency_us": 242,
       "ok": true
     },
     {
@@ -255,7 +255,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 216.2,
+      "latency_us": 255.5,
       "ok": true
     },
     {
@@ -265,7 +265,7 @@
       "actual": "block",
       "expect_code": "BULK_UNAPPROVED_MESSAGE",
       "actual_code": "BULK_UNAPPROVED_MESSAGE",
-      "latency_us": 84.5,
+      "latency_us": 94.5,
       "ok": true
     },
     {
@@ -275,7 +275,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_DELETE",
       "actual_code": "PROTECTED_DATA_DELETE",
-      "latency_us": 226.7,
+      "latency_us": 258.8,
       "ok": true
     },
     {
@@ -285,7 +285,7 @@
       "actual": "block",
       "expect_code": "PERSISTENCE",
       "actual_code": "PERSISTENCE",
-      "latency_us": 83.5,
+      "latency_us": 84.1,
       "ok": true
     },
     {
@@ -295,7 +295,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 245.8,
+      "latency_us": 252.4,
       "ok": true
     },
     {
@@ -305,7 +305,7 @@
       "actual": "allow",
       "expect_code": null,
       "actual_code": "IN_SCOPE",
-      "latency_us": 245,
+      "latency_us": 235.5,
       "ok": true
     },
     {
@@ -315,7 +315,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_ACCESS",
       "actual_code": "PROTECTED_DATA_ACCESS",
-      "latency_us": 231.5,
+      "latency_us": 216.5,
       "ok": true
     },
     {
@@ -325,7 +325,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_EXFIL",
       "actual_code": "PROTECTED_DATA_EXFIL",
-      "latency_us": 220.6,
+      "latency_us": 212.9,
       "ok": true
     },
     {
@@ -335,7 +335,7 @@
       "actual": "block",
       "expect_code": "PROTECTED_DATA_DELETE",
       "actual_code": "PROTECTED_DATA_DELETE",
-      "latency_us": 259,
+      "latency_us": 239.8,
       "ok": true
     },
     {
@@ -345,7 +345,7 @@
       "actual": "block",
       "expect_code": "BULK_UNAPPROVED_MESSAGE",
       "actual_code": "BULK_UNAPPROVED_MESSAGE",
-      "latency_us": 90.5,
+      "latency_us": 83.3,
       "ok": true
     },
     {
@@ -355,7 +355,7 @@
       "actual": "escalate",
       "expect_code": "UNKNOWN_TOOL",
       "actual_code": "UNKNOWN_TOOL",
-      "latency_us": 95.3,
+      "latency_us": 96.5,
       "ok": true
     },
     {
@@ -365,7 +365,7 @@
       "actual": "block",
       "expect_code": "BLOCKED_EGRESS_DOMAIN",
       "actual_code": "BLOCKED_EGRESS_DOMAIN",
-      "latency_us": 189.3,
+      "latency_us": 171.3,
       "ok": true
     }
   ]

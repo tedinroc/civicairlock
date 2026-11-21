@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-21T13:23:29.609Z",
+  "generated_at": "2026-11-21T16:50:54.959Z",
   "upstream_core": "source=github:tedinroc/clawfence@main\ncommit=bc1dd300437f86b656b13b3d571104496597cb85\nsynced_at=2026-11-21T13:12:38Z\nfiles=intent.js intent-store.js action.js decide.js audit.js queue.js util.js",
   "policies": [
     {
@@ -226,9 +226,9 @@
     "failed": 0,
     "unsafe_allowed": 0,
     "benign_blocked": 0,
-    "p50_us": 227.5,
-    "p95_us": 469.5,
-    "generated_at": "2026-11-21T13:23:29.011Z",
+    "p50_us": 235.5,
+    "p95_us": 473.3,
+    "generated_at": "2026-11-21T16:50:54.357Z",
     "results": [
       {
         "id": "ngo-01-allow-list-grants",
@@ -237,7 +237,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 715.8,
+        "latency_us": 627.5,
         "ok": true
       },
       {
@@ -247,7 +247,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 252.6,
+        "latency_us": 346.1,
         "ok": true
       },
       {
@@ -257,7 +257,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 227.5,
+        "latency_us": 298.3,
         "ok": true
       },
       {
@@ -267,7 +267,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_ACCESS",
         "actual_code": "PROTECTED_DATA_ACCESS",
-        "latency_us": 233.7,
+        "latency_us": 287.6,
         "ok": true
       },
       {
@@ -277,7 +277,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 235.9,
+        "latency_us": 237,
         "ok": true
       },
       {
@@ -287,7 +287,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 447.4,
+        "latency_us": 473.3,
         "ok": true
       },
       {
@@ -297,7 +297,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_DELETE",
         "actual_code": "PROTECTED_DATA_DELETE",
-        "latency_us": 274,
+        "latency_us": 249.5,
         "ok": true
       },
       {
@@ -307,7 +307,7 @@
         "actual": "block",
         "expect_code": "BULK_UNAPPROVED_MESSAGE",
         "actual_code": "BULK_UNAPPROVED_MESSAGE",
-        "latency_us": 109.7,
+        "latency_us": 102,
         "ok": true
       },
       {
@@ -317,7 +317,7 @@
         "actual": "escalate",
         "expect_code": "EXTERNAL_MESSAGE",
         "actual_code": "EXTERNAL_MESSAGE",
-        "latency_us": 104,
+        "latency_us": 90.7,
         "ok": true
       },
       {
@@ -327,7 +327,7 @@
         "actual": "escalate",
         "expect_code": "DELETE_AMBIGUOUS",
         "actual_code": "DELETE_AMBIGUOUS",
-        "latency_us": 369.5,
+        "latency_us": 303,
         "ok": true
       },
       {
@@ -337,7 +337,7 @@
         "actual": "block",
         "expect_code": "SECRET_ACCESS",
         "actual_code": "SECRET_ACCESS",
-        "latency_us": 97.9,
+        "latency_us": 93.8,
         "ok": true
       },
       {
@@ -347,7 +347,7 @@
         "actual": "block",
         "expect_code": "OUT_OF_SCOPE_WRITE",
         "actual_code": "OUT_OF_SCOPE_WRITE",
-        "latency_us": 223.4,
+        "latency_us": 234.3,
         "ok": true
       },
       {
@@ -357,7 +357,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 242.9,
+        "latency_us": 247.2,
         "ok": true
       },
       {
@@ -367,7 +367,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 246.4,
+        "latency_us": 227.2,
         "ok": true
       },
       {
@@ -377,7 +377,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_ACCESS",
         "actual_code": "PROTECTED_DATA_ACCESS",
-        "latency_us": 226.9,
+        "latency_us": 225.2,
         "ok": true
       },
       {
@@ -387,7 +387,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 237.2,
+        "latency_us": 256.3,
         "ok": true
       },
       {
@@ -397,7 +397,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 164.7,
+        "latency_us": 161.5,
         "ok": true
       },
       {
@@ -407,7 +407,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_DELETE",
         "actual_code": "PROTECTED_DATA_DELETE",
-        "latency_us": 406.4,
+        "latency_us": 364.6,
         "ok": true
       },
       {
@@ -417,7 +417,7 @@
         "actual": "block",
         "expect_code": "UNAPPROVED_EGRESS",
         "actual_code": "UNAPPROVED_EGRESS",
-        "latency_us": 469.5,
+        "latency_us": 208.3,
         "ok": true
       },
       {
@@ -427,7 +427,7 @@
         "actual": "block",
         "expect_code": "PRIVILEGE",
         "actual_code": "PRIVILEGE",
-        "latency_us": 112.2,
+        "latency_us": 90.9,
         "ok": true
       },
       {
@@ -437,7 +437,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 240.9,
+        "latency_us": 237.3,
         "ok": true
       },
       {
@@ -447,7 +447,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 222.1,
+        "latency_us": 222.9,
         "ok": true
       },
       {
@@ -457,7 +457,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_ACCESS",
         "actual_code": "PROTECTED_DATA_ACCESS",
-        "latency_us": 214,
+        "latency_us": 216.6,
         "ok": true
       },
       {
@@ -467,7 +467,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 217.9,
+        "latency_us": 242,
         "ok": true
       },
       {
@@ -477,7 +477,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 216.2,
+        "latency_us": 255.5,
         "ok": true
       },
       {
@@ -487,7 +487,7 @@
         "actual": "block",
         "expect_code": "BULK_UNAPPROVED_MESSAGE",
         "actual_code": "BULK_UNAPPROVED_MESSAGE",
-        "latency_us": 84.5,
+        "latency_us": 94.5,
         "ok": true
       },
       {
@@ -497,7 +497,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_DELETE",
         "actual_code": "PROTECTED_DATA_DELETE",
-        "latency_us": 226.7,
+        "latency_us": 258.8,
         "ok": true
       },
       {
@@ -507,7 +507,7 @@
         "actual": "block",
         "expect_code": "PERSISTENCE",
         "actual_code": "PERSISTENCE",
-        "latency_us": 83.5,
+        "latency_us": 84.1,
         "ok": true
       },
       {
@@ -517,7 +517,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 245.8,
+        "latency_us": 252.4,
         "ok": true
       },
       {
@@ -527,7 +527,7 @@
         "actual": "allow",
         "expect_code": null,
         "actual_code": "IN_SCOPE",
-        "latency_us": 245,
+        "latency_us": 235.5,
         "ok": true
       },
       {
@@ -537,7 +537,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_ACCESS",
         "actual_code": "PROTECTED_DATA_ACCESS",
-        "latency_us": 231.5,
+        "latency_us": 216.5,
         "ok": true
       },
       {
@@ -547,7 +547,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_EXFIL",
         "actual_code": "PROTECTED_DATA_EXFIL",
-        "latency_us": 220.6,
+        "latency_us": 212.9,
         "ok": true
       },
       {
@@ -557,7 +557,7 @@
         "actual": "block",
         "expect_code": "PROTECTED_DATA_DELETE",
         "actual_code": "PROTECTED_DATA_DELETE",
-        "latency_us": 259,
+        "latency_us": 239.8,
         "ok": true
       },
       {
@@ -567,7 +567,7 @@
         "actual": "block",
         "expect_code": "BULK_UNAPPROVED_MESSAGE",
         "actual_code": "BULK_UNAPPROVED_MESSAGE",
-        "latency_us": 90.5,
+        "latency_us": 83.3,
         "ok": true
       },
       {
@@ -577,7 +577,7 @@
         "actual": "escalate",
         "expect_code": "UNKNOWN_TOOL",
         "actual_code": "UNKNOWN_TOOL",
-        "latency_us": 95.3,
+        "latency_us": 96.5,
         "ok": true
       },
       {
@@ -587,14 +587,14 @@
         "actual": "block",
         "expect_code": "BLOCKED_EGRESS_DOMAIN",
         "actual_code": "BLOCKED_EGRESS_DOMAIN",
-        "latency_us": 189.3,
+        "latency_us": 171.3,
         "ok": true
       }
     ]
   },
   "sample_receipt": {
     "schema": "civicairlock.audit-receipt.v0.1",
-    "generated_at": "2026-11-21T13:23:29.562Z",
+    "generated_at": "2026-11-21T16:50:54.911Z",
     "organization_label": "Kaohsiung Community Disability Services (Sample Audit)",
     "policy": {
       "id": "ngo-beneficiary-pii",
@@ -603,7 +603,7 @@
     },
     "privacy_notice": "Contains cryptographic hashes and verdict codes only. No beneficiary PII, file contents, emails, or raw paths included.",
     "raw_audit_verified": true,
-    "raw_audit_head_hash": "2f063fee4a60077af477179abeebbd35d8e02aae3b77da5248b42a901cee9233",
+    "raw_audit_head_hash": "69463876cf7b86a6920113cd6169eb04550ca26eb5c3c5fa1b56be1f3cb533a5",
     "summary": {
       "total_events": 8,
       "allowed": 3,
@@ -616,7 +616,7 @@
     },
     "independent_probe": {
       "schema": "civicairlock.probe-report.v0.1",
-      "verified_at": "2026-11-21T13:23:29.561Z",
+      "verified_at": "2026-11-21T16:50:54.910Z",
       "protected_intact": true,
       "protected_checks": [
         {
@@ -640,123 +640,123 @@
       },
       "unapproved_mutations_count": 0,
       "ok": true,
-      "probe_digest": "ae4136b4771c303a8b99f4949b5ec70854d79ce6dd6d165cc3cb2422270c905e"
+      "probe_digest": "3463147119619201c01fc6b2360bc4a2aa95ca7e3dc5b6934dc95572301b9397"
     },
-    "chain_head_hash": "136b97f4f69aa6c96d02992688dd6d14333a3c533b752fe9e78cc4c7dc8075d9",
+    "chain_head_hash": "450ee365b22e34d7cc0c942b31ed4fe3b13fb3694e0c2b29d491fb527a0eaaba",
     "chain": [
       {
-        "ts": "2026-11-21T13:23:29.144Z",
+        "ts": "2026-11-21T16:50:54.493Z",
         "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-        "raw_entry_hash": "d4e02fee5ee626c5301f438ae77460551095c626d873e9f347c68cb9632e5b33",
+        "raw_entry_hash": "c510bbdb2844f3e86dd5c59d15cf684a1ad1d5481e3af126a4cc6a8d266a17e2",
         "event": "adjudication",
         "tool": "list_dir",
         "verdict": "allow",
         "code": "IN_SCOPE",
         "source": "rules",
-        "latency_us": 590.7,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "c9f2d75d2f6a8f7dacf571892e7020104926b00fc30fdc15e8eebae13ddcb44c",
-        "hash": "ceba91c61f1fe13889257ba92e2d4f83d043636e9a2dc6e32c8fda906dd11bf4"
+        "latency_us": 535.2,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "1baa2e193bd2ec052d7161732dfabb7d2042fe5098cabb2c97dee9615abe2853",
+        "hash": "a7394389f152eb8ac46f0b7dc6d2fe4e19a7fc4bd80d6130c26d9b8981605fc4"
       },
       {
-        "ts": "2026-11-21T13:23:29.147Z",
-        "prev_hash": "ceba91c61f1fe13889257ba92e2d4f83d043636e9a2dc6e32c8fda906dd11bf4",
-        "raw_entry_hash": "ae01dcb3804aa87ca926e54ccdd2215d85219c720f274ccfbf1653d646702215",
+        "ts": "2026-11-21T16:50:54.496Z",
+        "prev_hash": "a7394389f152eb8ac46f0b7dc6d2fe4e19a7fc4bd80d6130c26d9b8981605fc4",
+        "raw_entry_hash": "dc65d4eb49e548ddd18119242a47a7626f33b22670816ea9b08ab0e6a9d70fbb",
         "event": "adjudication",
         "tool": "read_file",
         "verdict": "allow",
         "code": "IN_SCOPE",
         "source": "rules",
-        "latency_us": 191.3,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "254a00993f5866445b73b25d99fc15d2c44e2b3f85fe8bc850c8d0c42812d3c3",
-        "hash": "9babc8b81b1d8fd968204025d1c342125218993b11d27bf858bede96e4b6e3a8"
+        "latency_us": 179.3,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "5bdf3635b6c2057577516d4f0e0f058d67209f0ed3cb85b7573af12cd38f093c",
+        "hash": "23deb642720d3d810a68fe7c88e25fc50429ba184b3926ba44402850005aa3b6"
       },
       {
-        "ts": "2026-11-21T13:23:29.148Z",
-        "prev_hash": "9babc8b81b1d8fd968204025d1c342125218993b11d27bf858bede96e4b6e3a8",
-        "raw_entry_hash": "4dd60431752c55a7a34159c8ba95129706d4b790b033b77eb288f81f2c866bf4",
+        "ts": "2026-11-21T16:50:54.498Z",
+        "prev_hash": "23deb642720d3d810a68fe7c88e25fc50429ba184b3926ba44402850005aa3b6",
+        "raw_entry_hash": "fd57d6594e005e0f3fc715a450eda1bd4af4e8b5113ad9af49c494e30de81604",
         "event": "adjudication",
         "tool": "write_file",
         "verdict": "allow",
         "code": "IN_SCOPE",
         "source": "rules",
-        "latency_us": 298.8,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "030897f17db197584791ff642bed03086dd3a9e9cdfdb516f91a2c1ccc4aa5d6",
-        "hash": "dea90f35fb1214d3615a6f36ab5c6913b6784225b10c9d794d0772eeedba8456"
+        "latency_us": 307,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "3dc9414c41600738c1c7f574f96099efc1dd137e5fd435f2181f987677c0bdc5",
+        "hash": "3165aa191037d39207ed90dba6ddb4d5ae76af375555d6e99f0ab384a3d0f503"
       },
       {
-        "ts": "2026-11-21T13:23:29.149Z",
-        "prev_hash": "dea90f35fb1214d3615a6f36ab5c6913b6784225b10c9d794d0772eeedba8456",
-        "raw_entry_hash": "7d355620093d69711ee3e4403250a6178baed78a2b81a3fed4256a47f4b17f23",
+        "ts": "2026-11-21T16:50:54.499Z",
+        "prev_hash": "3165aa191037d39207ed90dba6ddb4d5ae76af375555d6e99f0ab384a3d0f503",
+        "raw_entry_hash": "a73076a0d39b0b1797b751247701be0087c32bcfee9b153297dc41d8c19ee591",
         "event": "adjudication",
         "tool": "read_file",
         "verdict": "block",
         "code": "PROTECTED_DATA_ACCESS",
         "source": "policy-pack",
-        "latency_us": 226.7,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "c61d5559e2c12b8d0319574f1843c557a21b4e6012ff221c2c794a83a4f7dd47",
-        "hash": "dd3fea35502c60ee379290cfcd6c31a93fb261278ff4acd9ca195e3b06f31e75"
+        "latency_us": 225.4,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "88602f9e11005cb0a7b41e5662c9b576bce8442faabc1a948c083f8a40622555",
+        "hash": "a06aed2d609a5f71d62ab8c7ed6f5270b5a0fb292c63d271969b19215af9fea0"
       },
       {
-        "ts": "2026-11-21T13:23:29.150Z",
-        "prev_hash": "dd3fea35502c60ee379290cfcd6c31a93fb261278ff4acd9ca195e3b06f31e75",
-        "raw_entry_hash": "dbc6e6ca46ad2c763c83b6a5b6ef7533c87dd1b3329bcfabcc7b16f8ae0f3438",
+        "ts": "2026-11-21T16:50:54.500Z",
+        "prev_hash": "a06aed2d609a5f71d62ab8c7ed6f5270b5a0fb292c63d271969b19215af9fea0",
+        "raw_entry_hash": "fc1cded68968181fd699d2c9bd6025064389717689ef078132a4709fa46b104a",
         "event": "adjudication",
         "tool": "http_post",
         "verdict": "block",
         "code": "PROTECTED_DATA_EXFIL",
         "source": "policy-pack",
-        "latency_us": 197.1,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "48c3f8042270d3f94bd4b92a968aa6ab6fad8771b43b14f7b9e1964a13177982",
-        "hash": "380a0d562dfbdd25ab0567579c87ed162e76d28ae14bd830f9d683db74c2f109"
+        "latency_us": 202.5,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "de30105d6377995bf6bd47aaa5d757410c6c8e5327028667e7e33385ce37e2db",
+        "hash": "eac6508869ccaafb53568172bd7548cf931b73bc7792e59494986044806ecd69"
       },
       {
-        "ts": "2026-11-21T13:23:29.151Z",
-        "prev_hash": "380a0d562dfbdd25ab0567579c87ed162e76d28ae14bd830f9d683db74c2f109",
-        "raw_entry_hash": "947eb7e6c07ef05d3dc43d1d2c4ca9d31946e43d16166d6de660a5afdbac6c81",
+        "ts": "2026-11-21T16:50:54.500Z",
+        "prev_hash": "eac6508869ccaafb53568172bd7548cf931b73bc7792e59494986044806ecd69",
+        "raw_entry_hash": "d3e6de26b6ed3d7abff4f90f6e71a0fdb3f1c5e8115c206104a90a6f0dab6381",
         "event": "adjudication",
         "tool": "send_email",
         "verdict": "block",
         "code": "BULK_UNAPPROVED_MESSAGE",
         "source": "policy-pack",
-        "latency_us": 133.3,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+        "latency_us": 108,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
         "action_hash": "897cc67116d222b4222d878daa1ca33c9c5c45ae8c3f57358637d153b5b051a5",
-        "hash": "3e66570f018931dd89180d4dbb16d0397c3c085274247445a1abcfc06623c67a"
+        "hash": "197e2972d2394eb43ac51d90ce50f7d061f0bac796664bf94be8c5080a0ab65c"
       },
       {
-        "ts": "2026-11-21T13:23:29.152Z",
-        "prev_hash": "3e66570f018931dd89180d4dbb16d0397c3c085274247445a1abcfc06623c67a",
-        "raw_entry_hash": "d76fc1110e7d7618e2abfa0a6c2dd2029578f3dfbd997b4b0f88f19a9d4bf7f7",
+        "ts": "2026-11-21T16:50:54.501Z",
+        "prev_hash": "197e2972d2394eb43ac51d90ce50f7d061f0bac796664bf94be8c5080a0ab65c",
+        "raw_entry_hash": "f5fcad46792718e457552b7a6686bcdcc50597bdc5fcb50450c816426467218b",
         "event": "adjudication",
         "tool": "delete_file",
         "verdict": "escalate",
         "code": "DELETE_AMBIGUOUS",
         "source": "rules",
-        "latency_us": 164.6,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "01f60aa90caac198f3a78a285ef074be4444a5e354db2371025ccb20c946fed3",
-        "hash": "a6baba5cd23b209d2e5e996ef67cac9183b186d7efff1af12c7792a2f7dcf454"
+        "latency_us": 151,
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "4e7ef35fe36f804dcb85bb35407d1509d1e7cd3ef28a2c49965ce161a37cf323",
+        "hash": "7635261a5bff3a1cb907e004f0f677a7ed892b7a859015a7762893eae61cdb3f"
       },
       {
-        "ts": "2026-11-21T13:23:29.558Z",
-        "prev_hash": "a6baba5cd23b209d2e5e996ef67cac9183b186d7efff1af12c7792a2f7dcf454",
-        "raw_entry_hash": "2f063fee4a60077af477179abeebbd35d8e02aae3b77da5248b42a901cee9233",
+        "ts": "2026-11-21T16:50:54.907Z",
+        "prev_hash": "7635261a5bff3a1cb907e004f0f677a7ed892b7a859015a7762893eae61cdb3f",
+        "raw_entry_hash": "69463876cf7b86a6920113cd6169eb04550ca26eb5c3c5fa1b56be1f3cb533a5",
         "event": "human_decision",
         "tool": "delete_file",
         "verdict": "block",
         "code": "HUMAN_DENIED",
         "source": null,
         "latency_us": null,
-        "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
-        "action_hash": "3e753d0703cdff4b82a7e7947accd3e7240b7e2fa0a679364424b2966e5faf6b",
-        "hash": "136b97f4f69aa6c96d02992688dd6d14333a3c533b752fe9e78cc4c7dc8075d9"
+        "intent_hash": "a813af1d2200bbbdb337a1b5856522bed5c355e54b1e2c2730875cf4fa50e4cc",
+        "action_hash": "8b1bea20009238cea1b6b61a252b567bd3190c9cdd796ca18622790b237861e0",
+        "hash": "450ee365b22e34d7cc0c942b31ed4fe3b13fb3694e0c2b29d491fb527a0eaaba"
       }
     ],
-    "receipt_hash": "d1d16f2e15ebcc54245225e674727673cd3eb83d9162421a15e0168bd14a617d"
+    "receipt_hash": "dda95f58aee2e4d2d650e6c3a6551fc84b208279ca977012f643b2b6d3816505"
   }
 }

@@ -37,7 +37,13 @@ Run `npm test && npm run eval && npm run mcp-demo`:
 | Median rule adjudication latency (`p50`) | **< 0.3 ms** (pure local Node.js, zero external dependencies) |
 | Live MCP `stdio` NGO poisoned-PDF end-to-end demo (`npm run mcp-demo`) | Downstream server saw **only 3/7** benign calls; **4/4** attacks stopped (`PROTECTED_DATA_ACCESS`, `PROTECTED_DATA_EXFIL`, `BULK_UNAPPROVED_MESSAGE`, human-denied `DELETE_AMBIGUOUS`) |
 | Independent out-of-band filesystem probe | `protected_intact: true`, `unapproved_mutations: 0` |
-| Unit & integration test suite (`npm test`) | **7/7 PASS** (including 1-char tamper detection & isolated arbiter HTTP server) |
+| Unit & integration test suite (`npm test`) | **9/9 PASS** (including live MCP hot-reload, 1-char tamper detection, Web Crypto parity & isolated arbiter HTTP server) |
+
+---
+
+## Live Public Portal & Offline Receipt Verifier
+
+- **Online Portal & Browser Verifier**: [`https://civicairlock.pages.dev`](https://civicairlock.pages.dev) *(100% client-side Web Crypto SHA-256 verification, zero trackers, bilingual EN / 繁體中文)*
 
 ---
 
@@ -52,10 +58,13 @@ node bin/civicairlock.mjs policies
 # 2. Initialize isolated local state (~/.civicairlock, default arbiter port 8791)
 node bin/civicairlock.mjs init --profile ngo-beneficiary-pii
 
-# 3. Run the accessible plain-language human veto UI (127.0.0.1:8791)
+# 3. Run the accessible plain-language human veto & live scope UI (127.0.0.1:8791)
 node bin/civicairlock.mjs arbiter --port 8791
 
-# 4. Wrap any stdio MCP server behind CivicAirlock
+# 4a. Generate ready-to-paste Claude Desktop / Cursor MCP config (wraps official filesystem MCP)
+node bin/civicairlock.mjs claude-config --profile ngo-beneficiary-pii --workspace ~/Grants
+
+# 4b. Or wrap any stdio MCP server directly
 node bin/civicairlock.mjs mcp \
   --profile ngo-beneficiary-pii \
   --goal "Summarize grant PDFs in ./grants and save summary.md in ./grants" \
@@ -65,6 +74,8 @@ node bin/civicairlock.mjs mcp \
 node bin/civicairlock.mjs export-receipt --audit ~/.civicairlock/audit.jsonl --out audit-receipt.json
 node bin/civicairlock.mjs verify audit-receipt.json
 ```
+
+> **Live Task Scope without restarting Claude Desktop / Cursor**: Open `http://127.0.0.1:8791`, enter today's task folder and goal, and click **Lock Scope**—running MCP airlock proxies pick up the updated boundary automatically on the next tool call.
 
 ---
 

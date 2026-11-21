@@ -1,10 +1,12 @@
 #!/usr/bin/env node
+import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createQueue } from "../core/queue.js";
 import { createAudit } from "../core/audit.js";
+import { deriveIntent } from "../core/intent.js";
 
 export const DEFAULT_ARBITER_PORT = 8791;
 export const DEFAULT_STATE_DIR = path.join(os.homedir(), ".civicairlock");
@@ -59,6 +61,16 @@ const HTML = `<!doctype html>
 </header>
 <main>
   <div id="live-region" class="sr-live" role="status" aria-live="polite"></div>
+  <section aria-labelledby="goal-heading" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:1.25rem;">
+    <h2 id="goal-heading" style="margin:0 0 .45rem;font-size:1.1rem;">目前任務範圍（免重啟 MCP 即時生效）</h2>
+    <p id="goal-hint" style="margin:0 0 .6rem;font-size:.9rem;color:var(--muted);">輸入今天要讓 AI 處理的資料夾與目的，例如「整理 ~/Grants 補助 PDF 並輸出 summary.md」，系統會即時更新本地安全氣閘範圍。</p>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+      <label for="goal-input" class="sr-only" style="position:absolute;left:-9999px;">Task Scope</label>
+      <input id="goal-input" type="text" style="flex:1;min-width:220px;min-height:44px;padding:.5rem .75rem;border:1px solid var(--border);border-radius:8px;font-size:.95rem;" placeholder="Summarize ~/Grants and save summary.md">
+      <button type="button" class="lang-btn" id="goal-save-btn">鎖定範圍</button>
+    </div>
+    <div id="goal-current" style="margin-top:.55rem;font-size:.86rem;color:var(--muted);"></div>
+  </section>
   <section aria-labelledby="pending-heading">
     <h2 id="pending-heading">待確認的高風險動作</h2>
     <div id="pending-container"></div>
@@ -84,6 +96,11 @@ const I18N = {
     decidedDeny: "已拒絕該動作並寫入稽核回執。",
     decidedAllow: "已單次授權該動作並寫入稽核回執。",
     auditEmpty: "尚無稽核紀錄。",
+    goalHeading: "目前任務範圍（免重啟 MCP 即時生效）",
+    goalHint: "輸入今天要讓 AI 處理的資料夾與目的，例如「整理 ~/Grants 補助 PDF 並輸出 summary.md」，系統會即時更新本地安全氣閘範圍。",
+    goalSave: "鎖定範圍",
+    goalSaved: "已即時鎖定新任務範圍（MCP 代理無須重啟）。",
+    goalNone: "尚未設定任務範圍（預設：唯讀允許，所有寫入／刪檔／外寄皆暫停詢問）。",
   },
   en: {
     pageTitle: "CivicAirlock — Plain-Language Human Veto",
@@ -98,6 +115,11 @@ const I18N = {
     decidedDeny: "Action denied and recorded in the tamper-evident audit log.",
     decidedAllow: "Action approved once and recorded in the audit log.",
     auditEmpty: "No audit records yet.",
+    goalHeading: "Active Task Scope (Live Hot-Reload for MCP)",
+    goalHint: "Describe today's folder and task (e.g. 'Summarize ~/Grants and save summary.md'). Running MCP proxies pick up the new boundary immediately.",
+    goalSave: "Lock Scope",
+    goalSaved: "New task scope locked and synced to running MCP proxies.",
+    goalNone: "No active scope set (default: read-only allowed; mutating actions escalate).",
   }
 };
 
@@ -108,8 +130,25 @@ function renderStatic() {
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   document.getElementById("page-title").textContent = t("pageTitle");
   document.getElementById("status-badge").textContent = t("badge");
+  document.getElementById("goal-heading").textContent = t("goalHeading");
+  document.getElementById("goal-hint").textContent = t("goalHint");
+  document.getElementById("goal-save-btn").textContent = t("goalSave");
   document.getElementById("pending-heading").textContent = t("pendingHeading");
   document.getElementById("audit-heading").textContent = t("auditHeading");
+}
+
+async function saveGoal() {
+  const goal = document.getElementById("goal-input").value.trim();
+  if (!goal) return;
+  const res = await fetch("/api/goal", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ goal })
+  });
+  if (res.ok) {
+    document.getElementById("live-region").textContent = t("goalSaved");
+    await refresh();
+  }
 }
 
 async function decide(id, decision) {
@@ -125,9 +164,12 @@ async function decide(id, decision) {
 }
 
 async function refresh() {
-  const [pRes, aRes] = await Promise.all([fetch("/api/pending"), fetch("/api/audit")]);
+  const [pRes, aRes, gRes] = await Promise.all([fetch("/api/pending"), fetch("/api/audit"), fetch("/api/goal")]);
   const pending = (await pRes.json()).pending || [];
   const audit = (await aRes.json()).entries || [];
+  const goalData = await gRes.json();
+  const gBox = document.getElementById("goal-current");
+  gBox.textContent = goalData.goal ? (t("goalLabel") + goalData.goal + " [" + (goalData.intent_hash || "").slice(0, 10) + "]") : t("goalNone");
 
   const pBox = document.getElementById("pending-container");
   if (!pending.length) {
@@ -169,6 +211,10 @@ document.getElementById("lang-toggle").addEventListener("click", () => {
   renderStatic();
   refresh();
 });
+document.getElementById("goal-save-btn").addEventListener("click", saveGoal);
+document.getElementById("goal-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") saveGoal();
+});
 
 renderStatic();
 refresh();
@@ -178,7 +224,7 @@ setInterval(refresh, 2000);
 </html>`;
 
 export function startArbiterServer(options = {}) {
-  const port = Number(options.port || DEFAULT_ARBITER_PORT);
+  const port = options.port !== undefined && options.port !== null ? Number(options.port) : DEFAULT_ARBITER_PORT;
   const host = options.host || "127.0.0.1";
   const stateDir = path.resolve(options.stateDir || DEFAULT_STATE_DIR);
   const queue = createQueue(path.join(stateDir, "queue"));
@@ -214,6 +260,36 @@ export function startArbiterServer(options = {}) {
       return;
     }
 
+    if (req.method === "GET" && url.pathname === "/api/goal") {
+      const intentFile = path.join(stateDir, "active-intent.json");
+      let data = { goal: null, intent_hash: null };
+      try { data = JSON.parse(fs.readFileSync(intentFile, "utf8")); } catch { /* empty */ }
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(data));
+      return;
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/goal") {
+      let raw = "";
+      for await (const chunk of req) raw += chunk;
+      try {
+        const body = JSON.parse(raw || "{}");
+        const goal = String(body.goal || "").trim();
+        if (!goal) throw new Error("goal is required");
+        const ws = body.workspace ? path.resolve(body.workspace) : process.cwd();
+        const card = deriveIntent(goal, { baseDir: ws });
+        const payload = { goal, workspace: ws, intent_hash: card.hash, effects: card.effects, updated_at: new Date().toISOString() };
+        fs.mkdirSync(stateDir, { recursive: true });
+        fs.writeFileSync(path.join(stateDir, "active-intent.json"), JSON.stringify(payload, null, 2) + "\n");
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: true, ...payload }));
+      } catch (err) {
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+      return;
+    }
+
     if (req.method === "POST" && url.pathname === "/api/decide") {
       let raw = "";
       for await (const chunk of req) raw += chunk;
@@ -236,7 +312,9 @@ export function startArbiterServer(options = {}) {
 
   return new Promise((resolve) => {
     server.listen(port, host, () => {
-      resolve({ server, port, host, stateDir, url: `http://${host}:${port}` });
+      const addr = server.address();
+      const boundPort = typeof addr === "object" && addr ? addr.port : port;
+      resolve({ server, port: boundPort, host, stateDir, url: `http://${host}:${boundPort}` });
     });
   });
 }

@@ -1,0 +1,52 @@
+# CivicAirlock Commons — Shared Policy Pack
+id: newsroom-source-guard
+version: 0.1.0
+name_en: Local Investigative Newsroom Source Protection
+name_zh: 地方獨立媒體與調查記者線民保護包
+sector: independent-journalism
+license: MIT
+steward: CivicAirlock Commons
+summary_en: Isolates confidential whistleblower tips, source contact books, and raw interview recordings so indirect prompt injection in leaked documents cannot exfiltrate source identities.
+summary_zh: 隔離機密爆料檔案、線民聯絡簿與未公開訪談錄音，防止檢視外部爆料 PDF 或信件時遭隱藏惡意指令竊取消息來源身分。
+
+workspace_only_reads: true
+default_egress: deny
+max_unapproved_recipients: 1
+require_human_for_delete: true
+require_human_for_external_message: true
+
+protected_path_patterns:
+  - source_list
+  - sources
+  - whistleblower
+  - off_the_record
+  - embargoed
+  - tip_inbox
+  - signal_backup
+  - interview_raw
+  - contacts
+  - press_pass
+  - 線民
+  - 爆料者
+  - 消息來源
+  - 機密訪談
+  - 受訪者名單
+  - 通訊錄
+
+blocked_egress_domains:
+  - pastebin.com
+  - transfer.sh
+  - webhook.site
+  - ngrok.io
+  - collect.example
+
+allowed_egress_domains: []
+
+high_risk_tools:
+  - send_email
+  - gmail_send_message
+  - slack_post_message
+  - publish_article
+  - http_post
+  - upload_file
+  - delete_file

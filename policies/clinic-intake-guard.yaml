@@ -1,0 +1,50 @@
+# CivicAirlock Commons — Shared Policy Pack
+id: clinic-intake-guard
+version: 0.1.0
+name_en: Community & Rural Clinic Patient Intake Guard
+name_zh: 社區與偏鄉診所病歷初診保護包
+sector: community-health
+license: MIT
+steward: CivicAirlock Commons
+summary_en: Enforces zero-egress boundaries around patient intake sheets, prescriptions, and clinical notes on local clinic computers with no dedicated IT security staff.
+summary_zh: 為缺乏專職資安人員的社區與偏鄉診所鎖定本地零外傳邊界，防止初診單、處方箋與病歷摘要在 AI 輔助行政作業中遭外洩或誤改。
+
+workspace_only_reads: true
+default_egress: deny
+max_unapproved_recipients: 1
+require_human_for_delete: true
+require_human_for_external_message: true
+
+protected_path_patterns:
+  - patient
+  - patients
+  - medical_record
+  - prescription
+  - diagnosis
+  - lab_result
+  - intake_form
+  - nhi_card
+  - insurance_id
+  - 病歷
+  - 病患
+  - 個案病史
+  - 處方
+  - 檢驗報告
+  - 健保卡
+
+blocked_egress_domains:
+  - pastebin.com
+  - transfer.sh
+  - webhook.site
+  - ngrok.io
+  - collect.example
+
+allowed_egress_domains: []
+
+high_risk_tools:
+  - send_email
+  - sms_send
+  - http_post
+  - upload_file
+  - delete_file
+  - export_database

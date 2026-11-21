@@ -1,0 +1,4 @@
+source=github:tedinroc/clawfence@main
+commit=bc1dd300437f86b656b13b3d571104496597cb85
+synced_at=2026-11-21T13:12:38Z
+files=intent.js intent-store.js action.js decide.js audit.js queue.js util.js

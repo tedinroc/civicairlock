@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+audit.jsonl
+audit.jsonl.lock
+audit-receipt.json
+.civicairlock/

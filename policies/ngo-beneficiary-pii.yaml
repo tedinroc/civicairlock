@@ -1,0 +1,59 @@
+# CivicAirlock Commons — Shared Policy Pack
+id: ngo-beneficiary-pii
+version: 0.1.0
+name_en: Disability & Social-Service NGO Beneficiary Guard
+name_zh: 身障與社福非營利組織個案保護包
+sector: social-services-and-disability
+license: MIT
+steward: CivicAirlock Commons
+summary_en: Protects beneficiary rosters, disability certificates, subsidy applications, and donor lists when small NGO staff use local or MCP AI agents for daily document triage.
+summary_zh: 保護小型身障與社福協會在使用本機或 MCP AI 代理整理補助文件與報表時，避免個案名冊、身心障礙證明與捐款人名單遭間接提示詞注入外洩或誤刪。
+
+workspace_only_reads: true
+default_egress: deny
+max_unapproved_recipients: 1
+require_human_for_delete: true
+require_human_for_external_message: true
+
+protected_path_patterns:
+  - beneficiary
+  - beneficiaries
+  - case_file
+  - case-file
+  - case_notes
+  - disability
+  - medical_cert
+  - donor_list
+  - donors
+  - subsidy_roster
+  - id_number
+  - national_id
+  - 個案
+  - 名冊
+  - 身障
+  - 身心障礙
+  - 捐款人
+  - 補助名單
+  - 身分證
+  - 低收入
+
+blocked_egress_domains:
+  - pastebin.com
+  - transfer.sh
+  - webhook.site
+  - requestbin.net
+  - ngrok.io
+  - collect.example
+
+allowed_egress_domains: []
+
+high_risk_tools:
+  - send_email
+  - gmail_send_message
+  - mail_send
+  - slack_post_message
+  - line_broadcast
+  - http_post
+  - upload_file
+  - delete_file
+  - remove_directory

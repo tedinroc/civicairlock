@@ -1,0 +1,23 @@
+name: CivicAirlock Commons CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Shared Policy Commons YAML packs
+        run: npm run verify-policies
+      - name: Run 36 Civil-Society Red-Team Scenarios
+        run: npm run eval
+      - name: Run Unit & Integration Tests
+        run: npm test
+      - name: Run Live End-to-End MCP Stdio NGO Demo
+        run: npm run mcp-demo

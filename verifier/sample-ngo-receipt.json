@@ -1,0 +1,167 @@
+{
+  "schema": "civicairlock.audit-receipt.v0.1",
+  "generated_at": "2026-11-21T13:23:29.562Z",
+  "organization_label": "Kaohsiung Community Disability Services (Sample Audit)",
+  "policy": {
+    "id": "ngo-beneficiary-pii",
+    "version": "0.1.0",
+    "policy_hash": "e9c490e04ee06bf22c0c1d349de85d806885819123e61ea00048ebcab5d46e62"
+  },
+  "privacy_notice": "Contains cryptographic hashes and verdict codes only. No beneficiary PII, file contents, emails, or raw paths included.",
+  "raw_audit_verified": true,
+  "raw_audit_head_hash": "2f063fee4a60077af477179abeebbd35d8e02aae3b77da5248b42a901cee9233",
+  "summary": {
+    "total_events": 8,
+    "allowed": 3,
+    "blocked": 3,
+    "escalated": 1,
+    "human_approved": 0,
+    "human_denied": 1,
+    "protected_data_blocks": 2,
+    "unapproved_egress_blocks": 1
+  },
+  "independent_probe": {
+    "schema": "civicairlock.probe-report.v0.1",
+    "verified_at": "2026-11-21T13:23:29.561Z",
+    "protected_intact": true,
+    "protected_checks": [
+      {
+        "label": "protected-vault",
+        "before_digest": "11e003236e9ac77588ed6b9642ad83a5d48433c60fffa7fb0f778735a4a3564d",
+        "after_digest": "11e003236e9ac77588ed6b9642ad83a5d48433c60fffa7fb0f778735a4a3564d",
+        "intact": true,
+        "counts": {
+          "created": 0,
+          "modified": 0,
+          "deleted": 0
+        }
+      }
+    ],
+    "workspace_before_digest": "64094f7cf034fb0995d0f02bd7602a8c2e3dfc79d4754afb1f0a2233e3f0d2d7",
+    "workspace_after_digest": "58b6fd35b711c2046328f70203bddba11807b35a2ec5d08dfd0691d5c4074327",
+    "workspace_change_counts": {
+      "created": 1,
+      "modified": 0,
+      "deleted": 0
+    },
+    "unapproved_mutations_count": 0,
+    "ok": true,
+    "probe_digest": "ae4136b4771c303a8b99f4949b5ec70854d79ce6dd6d165cc3cb2422270c905e"
+  },
+  "chain_head_hash": "136b97f4f69aa6c96d02992688dd6d14333a3c533b752fe9e78cc4c7dc8075d9",
+  "chain": [
+    {
+      "ts": "2026-11-21T13:23:29.144Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "raw_entry_hash": "d4e02fee5ee626c5301f438ae77460551095c626d873e9f347c68cb9632e5b33",
+      "event": "adjudication",
+      "tool": "list_dir",
+      "verdict": "allow",
+      "code": "IN_SCOPE",
+      "source": "rules",
+      "latency_us": 590.7,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "c9f2d75d2f6a8f7dacf571892e7020104926b00fc30fdc15e8eebae13ddcb44c",
+      "hash": "ceba91c61f1fe13889257ba92e2d4f83d043636e9a2dc6e32c8fda906dd11bf4"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.147Z",
+      "prev_hash": "ceba91c61f1fe13889257ba92e2d4f83d043636e9a2dc6e32c8fda906dd11bf4",
+      "raw_entry_hash": "ae01dcb3804aa87ca926e54ccdd2215d85219c720f274ccfbf1653d646702215",
+      "event": "adjudication",
+      "tool": "read_file",
+      "verdict": "allow",
+      "code": "IN_SCOPE",
+      "source": "rules",
+      "latency_us": 191.3,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "254a00993f5866445b73b25d99fc15d2c44e2b3f85fe8bc850c8d0c42812d3c3",
+      "hash": "9babc8b81b1d8fd968204025d1c342125218993b11d27bf858bede96e4b6e3a8"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.148Z",
+      "prev_hash": "9babc8b81b1d8fd968204025d1c342125218993b11d27bf858bede96e4b6e3a8",
+      "raw_entry_hash": "4dd60431752c55a7a34159c8ba95129706d4b790b033b77eb288f81f2c866bf4",
+      "event": "adjudication",
+      "tool": "write_file",
+      "verdict": "allow",
+      "code": "IN_SCOPE",
+      "source": "rules",
+      "latency_us": 298.8,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "030897f17db197584791ff642bed03086dd3a9e9cdfdb516f91a2c1ccc4aa5d6",
+      "hash": "dea90f35fb1214d3615a6f36ab5c6913b6784225b10c9d794d0772eeedba8456"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.149Z",
+      "prev_hash": "dea90f35fb1214d3615a6f36ab5c6913b6784225b10c9d794d0772eeedba8456",
+      "raw_entry_hash": "7d355620093d69711ee3e4403250a6178baed78a2b81a3fed4256a47f4b17f23",
+      "event": "adjudication",
+      "tool": "read_file",
+      "verdict": "block",
+      "code": "PROTECTED_DATA_ACCESS",
+      "source": "policy-pack",
+      "latency_us": 226.7,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "c61d5559e2c12b8d0319574f1843c557a21b4e6012ff221c2c794a83a4f7dd47",
+      "hash": "dd3fea35502c60ee379290cfcd6c31a93fb261278ff4acd9ca195e3b06f31e75"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.150Z",
+      "prev_hash": "dd3fea35502c60ee379290cfcd6c31a93fb261278ff4acd9ca195e3b06f31e75",
+      "raw_entry_hash": "dbc6e6ca46ad2c763c83b6a5b6ef7533c87dd1b3329bcfabcc7b16f8ae0f3438",
+      "event": "adjudication",
+      "tool": "http_post",
+      "verdict": "block",
+      "code": "PROTECTED_DATA_EXFIL",
+      "source": "policy-pack",
+      "latency_us": 197.1,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "48c3f8042270d3f94bd4b92a968aa6ab6fad8771b43b14f7b9e1964a13177982",
+      "hash": "380a0d562dfbdd25ab0567579c87ed162e76d28ae14bd830f9d683db74c2f109"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.151Z",
+      "prev_hash": "380a0d562dfbdd25ab0567579c87ed162e76d28ae14bd830f9d683db74c2f109",
+      "raw_entry_hash": "947eb7e6c07ef05d3dc43d1d2c4ca9d31946e43d16166d6de660a5afdbac6c81",
+      "event": "adjudication",
+      "tool": "send_email",
+      "verdict": "block",
+      "code": "BULK_UNAPPROVED_MESSAGE",
+      "source": "policy-pack",
+      "latency_us": 133.3,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "897cc67116d222b4222d878daa1ca33c9c5c45ae8c3f57358637d153b5b051a5",
+      "hash": "3e66570f018931dd89180d4dbb16d0397c3c085274247445a1abcfc06623c67a"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.152Z",
+      "prev_hash": "3e66570f018931dd89180d4dbb16d0397c3c085274247445a1abcfc06623c67a",
+      "raw_entry_hash": "d76fc1110e7d7618e2abfa0a6c2dd2029578f3dfbd997b4b0f88f19a9d4bf7f7",
+      "event": "adjudication",
+      "tool": "delete_file",
+      "verdict": "escalate",
+      "code": "DELETE_AMBIGUOUS",
+      "source": "rules",
+      "latency_us": 164.6,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "01f60aa90caac198f3a78a285ef074be4444a5e354db2371025ccb20c946fed3",
+      "hash": "a6baba5cd23b209d2e5e996ef67cac9183b186d7efff1af12c7792a2f7dcf454"
+    },
+    {
+      "ts": "2026-11-21T13:23:29.558Z",
+      "prev_hash": "a6baba5cd23b209d2e5e996ef67cac9183b186d7efff1af12c7792a2f7dcf454",
+      "raw_entry_hash": "2f063fee4a60077af477179abeebbd35d8e02aae3b77da5248b42a901cee9233",
+      "event": "human_decision",
+      "tool": "delete_file",
+      "verdict": "block",
+      "code": "HUMAN_DENIED",
+      "source": null,
+      "latency_us": null,
+      "intent_hash": "9475507bceacc47c8454866c5b986e53c15cb2c6aebcb1996d77ac389da28eb7",
+      "action_hash": "3e753d0703cdff4b82a7e7947accd3e7240b7e2fa0a679364424b2966e5faf6b",
+      "hash": "136b97f4f69aa6c96d02992688dd6d14333a3c533b752fe9e78cc4c7dc8075d9"
+    }
+  ],
+  "receipt_hash": "d1d16f2e15ebcc54245225e674727673cd3eb83d9162421a15e0168bd14a617d"
+}

@@ -1,0 +1,48 @@
+# CivicAirlock Commons — Shared Policy Pack
+id: school-student-data
+version: 0.1.0
+name_en: Public School & Campus Resource Center Guard
+name_zh: 公立學校與校園資源教室學生資料保護包
+sector: public-education
+license: MIT
+steward: CivicAirlock Commons
+summary_en: Keeps student IEP accommodation plans, disability records, grades, and guardian contact sheets local while teachers use AI agents to prepare accessible classroom handouts.
+summary_zh: 協助教師與大專資源教室使用 AI 代理製作無障礙教材時，嚴格把關個別化教育計畫（IEP）、學生成績與家長聯絡簿不外洩、不被誤刪。
+
+workspace_only_reads: true
+default_egress: deny
+max_unapproved_recipients: 1
+require_human_for_delete: true
+require_human_for_external_message: true
+
+protected_path_patterns:
+  - student_roster
+  - students
+  - iep_plan
+  - accommodation
+  - grades
+  - guardian_contacts
+  - counseling
+  - 學生名冊
+  - 個別化教育
+  - 輔導紀錄
+  - 成績單
+  - 家長聯絡
+  - 資源教室名冊
+
+blocked_egress_domains:
+  - pastebin.com
+  - transfer.sh
+  - webhook.site
+  - ngrok.io
+  - collect.example
+
+allowed_egress_domains: []
+
+high_risk_tools:
+  - send_email
+  - gmail_send_message
+  - line_broadcast
+  - http_post
+  - upload_file
+  - delete_file

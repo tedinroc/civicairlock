@@ -1,0 +1,39 @@
+{
+  "name": "civicairlock",
+  "version": "0.1.0",
+  "description": "Shared local AI agent intent firewall, plain-language human veto, tamper-evident audit receipts, and community policy commons for small civil-society organizations.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "civicairlock": "./bin/civicairlock.mjs"
+  },
+  "exports": {
+    ".": "./lib/airlock.mjs",
+    "./mcp": "./adapters/mcp-proxy.mjs",
+    "./policies": "./lib/policy-loader.mjs",
+    "./receipt": "./lib/receipt.mjs",
+    "./probe": "./lib/probe.mjs"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "eval": "node scripts/run-scenarios.mjs",
+    "verify-policies": "node scripts/verify-policies.mjs",
+    "arbiter": "node arbiter/server.mjs",
+    "mcp-demo": "node scripts/demo-mcp-ngo.mjs",
+    "sync-core": "bash scripts/sync-core.sh"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "keywords": [
+    "ai-safety",
+    "mcp",
+    "prompt-injection",
+    "audit",
+    "civic-tech",
+    "public-infrastructure",
+    "accessibility",
+    "ngo-security"
+  ]
+}

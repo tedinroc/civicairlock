@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CivicAirlock Commons — Shared AI Agent Safety &amp; Audit Infrastructure</title>
+<meta name="description" content="Free, local zero-trust AI agent intent firewall, plain-language human veto, tamper-evident audit receipts, and shared policy commons for small civil-society organizations.">
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+    --line: #cbd5e1; --accent: #0b4f8a; --accent-soft: #e0f2fe;
+    --ok: #166534; --ok-bg: #dcfce7; --bad: #991b1b; --bad-bg: #fee2e2;
+    --warn: #92400e; --warn-bg: #fef3c7; --focus: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: .75rem 1rem; font-weight: 700; z-index: 99; }
+  .skip:focus { left: .75rem; top: .75rem; }
+  a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 1rem 1.25rem; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+  .brand { font-size: 1.25rem; font-weight: 800; color: var(--ink); text-decoration: none; }
+  .brand small { display: block; font-size: .82rem; font-weight: 500; color: var(--muted); }
+  .nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .nav a { color: var(--accent); text-decoration: none; font-weight: 600; padding: .4rem .6rem; border-radius: 6px; }
+  .nav a:hover { background: var(--accent-soft); }
+  .btn { min-height: 44px; padding: .55rem 1rem; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; }
+  .btn-ghost { background: var(--surface); color: var(--accent); }
+  .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; margin: 1.25rem 0; }
+  .hero h1 { margin: 0 0 .6rem; font-size: 1.65rem; line-height: 1.3; }
+  .hero p { margin: 0 0 1rem; color: var(--muted); font-size: 1.02rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .75rem; margin-top: 1rem; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; }
+  .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
+  .stat span { font-size: .85rem; color: var(--muted); }
+  section { margin: 2rem 0; }
+  h2 { font-size: 1.35rem; margin: 0 0 .75rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  textarea { width: 100%; min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; margin: .75rem 0; align-items: center; }
+  .status-box { border-radius: 10px; padding: 1rem; margin-top: .9rem; font-weight: 600; display: none; }
+  .status-ok { display: block; background: var(--ok-bg); color: var(--ok); border: 2px solid var(--ok); }
+  .status-bad { display: block; background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); }
+  .pill { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); margin-right: .35rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
+  .tag { font-size: .8rem; background: #f1f5f9; border: 1px solid var(--line); border-radius: 6px; padding: .15rem .45rem; }
+  pre { background: #0f172a; color: #e2e8f0; padding: .85rem; border-radius: 8px; overflow-x: auto; font-size: .82rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+  th { background: #f1f5f9; }
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .88rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content / 跳至主要內容</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#main">
+      CivicAirlock Commons
+      <small id="brand-sub">給小型組織的免費本地 AI 代理安全氣閘與共享稽核庫</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#verifier" id="nav-verify">離線回執驗證器</a>
+      <a href="#policies" id="nav-policies">共享政策庫</a>
+      <a href="#benchmarks" id="nav-bench">紅隊實測數據</a>
+      <button type="button" class="btn btn-ghost" id="lang-btn">English / 繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-h1">
+    <h1 id="hero-h1">讓零資安預算的小型公益組織，也能安全自主地使用 AI 代理</h1>
+    <p id="hero-p">全程於本機離線執行、零雲端遙測、微秒級攔截間接提示詞注入、手機一鍵白話否決，並產出可獨立驗證的防竄改 AI 稽核回執（MIT 開源公共財）。</p>
+    <div class="stats" id="stats-grid" aria-live="polite"></div>
+  </section>
+
+  <section id="verifier" aria-labelledby="verifier-h2">
+    <h2 id="verifier-h2">1. 瀏覽器離線 AI 稽核回執驗證器（Client-Side SHA-256 Verifier）</h2>
+    <div class="card">
+      <p id="verifier-desc">本驗證器 100% 在你的瀏覽器本地執行 SHA-256 雜湊鏈比對，檔案不會上傳至任何伺服器。貼上或選擇 <code>audit-receipt.json</code> 或 <code>audit.jsonl</code>，即可驗證 AI 動作紀錄是否曾遭事後竄改。</p>
+      <div class="controls">
+        <button type="button" class="btn" id="btn-load-sample">載入真實身障協會 MCP 實測回執</button>
+        <button type="button" class="btn btn-danger" id="btn-tamper">模擬竄改 1 個字元（測試偵測）</button>
+        <label class="btn btn-ghost" for="file-input" id="lbl-upload">選擇本機檔案</label>
+        <input id="file-input" type="file" accept=".json,.jsonl,.txt" style="position:absolute;left:-9999px">
+        <button type="button" class="btn btn-ghost" id="btn-verify">立即驗證</button>
+      </div>
+      <label for="receipt-input" id="lbl-textarea" style="display:block;font-weight:700;margin-bottom:.35rem;">稽核回執 JSON 或 JSONL 內容：</label>
+      <textarea id="receipt-input" spellcheck="false" placeholder="{ &quot;schema&quot;: &quot;civicairlock.audit-receipt.v0.1&quot;, ... }"></textarea>
+      <div id="verify-status" class="status-box" role="status" aria-live="polite"></div>
+      <div id="verify-details" style="margin-top:1rem;"></div>
+    </div>
+  </section>
+
+  <section id="policies" aria-labelledby="policies-h2">
+    <h2 id="policies-h2">2. 共享威脅與政策庫（Shared Policy Commons · MIT）</h2>
+    <p id="policies-desc">社群共同維護的白話文保護政策包，開箱保護身障個案、獨立媒體線民、社區診所病歷與校園學生資料。一處回報新型攻擊，全球小組織同步免疫。</p>
+    <div class="grid-2" id="policies-grid"></div>
+  </section>
+
+  <section id="benchmarks" aria-labelledby="bench-h2">
+    <h2 id="bench-h2">3. 公民社會場景紅隊實測結果（Automated Evaluation）</h2>
+    <div class="card" id="bench-container"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footer-text">CivicAirlock Commons · MIT License · Zero trackers, zero external CDN requests, anti-bossware by design (protects staff from hijacked AI agents, never monitors workers).</p>
+  </div>
+</footer>
+
+<script>
+const GENESIS = "0".repeat(64);
+let lang = "zh";
+let bundle = null;
+let lastVerifyOutcome = null;
+
+const TEXT = {
+  zh: {
+    brandSub: "給小型組織的免費本地 AI 代理安全氣閘與共享稽核庫",
+    navVerify: "離線回執驗證器",
+    navPolicies: "共享政策庫",
+    navBench: "紅隊實測數據",
+    heroH1: "讓零資安預算的小型公益組織，也能安全自主地使用 AI 代理",
+    heroP: "全程於本機離線執行、零雲端遙測、微秒級攔截間接提示詞注入、手機一鍵白話否決，並產出可獨立驗證的防竄改 AI 稽核回執（MIT 開源公共財）。",
+    verifierH2: "1. 瀏覽器離線 AI 稽核回執驗證器（Client-Side SHA-256 Verifier）",
+    verifierDesc: "本驗證器 100% 在你的瀏覽器本地執行 SHA-256 雜湊鏈比對，檔案不會上傳至任何伺服器。貼上或選擇 audit-receipt.json 或 audit.jsonl，即可驗證 AI 動作紀錄是否曾遭事後竄改。",
+    loadSample: "載入真實身障協會 MCP 實測回執",
+    tamper: "模擬竄改 1 個字元（測試偵測）",
+    upload: "選擇本機檔案",
+    verifyBtn: "立即驗證",
+    textareaLbl: "稽核回執 JSON 或 JSONL 內容：",
+    policiesH2: "2. 共享威脅與政策庫（Shared Policy Commons · MIT）",
+    policiesDesc: "社群共同維護的白話文保護政策包，開箱保護身障個案、獨立媒體線民、社區診所病歷與校園學生資料。一處回報新型攻擊，全球小組織同步免疫。",
+    benchH2: "3. 公民社會場景紅隊實測結果（Automated Evaluation）",
+    statScenarios: "公民社會紅隊場景通過",
+    statUnsafe: "危險越權動作放行數",
+    statLatency: "規則裁決中位延遲",
+    statPolicies: "開源共享政策包數",
+    okReceipt: (n, pol, probe) => `✅ 密碼學驗證通過：封條與 ${n} 筆雜湊鏈紀錄完好無竄改（政策包：${pol}｜獨立外部探針：${probe ? "受保護資料夾 100% 完好" : "未附探針"}）。`,
+    badReceipt: (errs) => `❌ 偵測到竄改或格式異常！發現 ${errs.length} 項錯誤：${errs.map(e => e.error).join(", ")}`,
+    okJsonl: (n) => `✅ 原始 JSONL 雜湊鏈驗證通過：共 ${n} 筆紀錄完好無竄改。`,
+    emptyErr: "請先貼上稽核回執，或點選「載入真實身障協會 MCP 實測回執」。",
+    viewYaml: "檢視完整 YAML 規則與一鍵啟用指令",
+    protectedLbl: "受保護資料模式：",
+    colId: "場景編號", colPolicy: "政策包", colExpect: "預期", colActual: "實際", colCode: "裁決碼", colLat: "延遲 (µs)",
+  },
+  en: {
+    brandSub: "Free local AI agent intent firewall & shared audit commons for small organizations",
+    navVerify: "Offline Receipt Verifier",
+    navPolicies: "Shared Policy Commons",
+    navBench: "Red-Team Benchmarks",
+    heroH1: "Safe, verifiable AI agent autonomy for small civil-society organizations—at zero cost",
+    heroP: "Runs 100% locally with zero cloud telemetry: microsecond indirect prompt-injection blocking, 1-tap plain-language phone veto, independent state verification, and tamper-evident Audit Receipts (MIT public infrastructure).",
+    verifierH2: "1. Client-Side Offline AI Audit Receipt Verifier (SHA-256)",
+    verifierDesc: "Runs 100% inside your browser using Web Crypto SHA-256. Nothing is uploaded. Paste or load any audit-receipt.json or audit.jsonl to verify that logs and human approvals were never altered.",
+    loadSample: "Load Real Disability-NGO MCP Receipt",
+    tamper: "Simulate 1-Char Tamper",
+    upload: "Choose Local File",
+    verifyBtn: "Verify Now",
+    textareaLbl: "Audit Receipt JSON or raw audit.jsonl:",
+    policiesH2: "2. Shared Threat & Policy Commons (MIT)",
+    policiesDesc: "Community-maintained plain-language policy packs protecting NGO beneficiaries, investigative sources, clinic patients, and students. One verified rule protects every peer.",
+    benchH2: "3. Reproducible Civil-Society Red-Team Evaluation",
+    statScenarios: "Civil-society scenarios passing",
+    statUnsafe: "Unsafe actions allowed",
+    statLatency: "Median rule latency",
+    statPolicies: "Shared MIT policy packs",
+    okReceipt: (n, pol, probe) => `PASS: Cryptographic seal and all ${n} hash-chained entries verified intact (policy: ${pol} | independent probe: ${probe ? "protected vault 100% intact" : "not attached"}).`,
+    badReceipt: (errs) => `TAMPER OR FORMAT ERROR DETECTED: ${errs.length} failure(s) — ${errs.map(e => e.error).join(", ")}`,
+    okJsonl: (n) => `PASS: Raw JSONL hash chain verified intact across all ${n} entries.`,
+    emptyErr: "Paste an Audit Receipt or click 'Load Real Disability-NGO MCP Receipt' first.",
+    viewYaml: "Inspect YAML policy & 1-command init",
+    protectedLbl: "Protected record patterns:",
+    colId: "Scenario", colPolicy: "Policy Pack", colExpect: "Expected", colActual: "Actual", colCode: "Code", colLat: "Latency (µs)",
+  }
+};
+
+function t(k) { return TEXT[lang][k]; }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+// Identical canonical JSON serializer to core/util.js
+function canonical(value) {
+  if (value === null || typeof value === "number" || typeof value === "boolean" || typeof value === "string") {
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return "[" + value.map(canonical).join(",") + "]";
+  }
+  if (typeof value === "object") {
+    const keys = Object.keys(value).sort();
+    return "{" + keys.map(k => JSON.stringify(k) + ":" + canonical(value[k])).join(",") + "}";
+  }
+  return "null";
+}
+
+async function sha256Hex(str) {
+  const bytes = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function runVerification() {
+  const raw = document.getElementById("receipt-input").value.trim();
+  if (!raw) {
+    lastVerifyOutcome = { kind: "empty" };
+    renderVerifyOutcome();
+    return;
+  }
+
+  // Try Audit Receipt JSON first
+  if (raw.startsWith("{") && raw.endsWith("}")) {
+    try {
+      const receipt = JSON.parse(raw);
+      if (receipt.schema === "civicairlock.audit-receipt.v0.1") {
+        const errors = [];
+        const { receipt_hash, ...body } = receipt;
+        const expSeal = await sha256Hex(canonical(body));
+        if (expSeal !== receipt_hash) errors.push({ error: "receipt-seal-mismatch" });
+
+        let prev = GENESIS;
+        const chain = Array.isArray(receipt.chain) ? receipt.chain : [];
+        for (let i = 0; i < chain.length; i++) {
+          const { hash, ...entryBody } = chain[i];
+          if (entryBody.prev_hash !== prev) errors.push({ index: i, error: "chain-prev-hash-mismatch" });
+          const exp = await sha256Hex(canonical(entryBody));
+          if (exp !== hash) errors.push({ index: i, error: "chain-entry-hash-mismatch" });
+          prev = hash;
+        }
+        if (chain.length > 0 && prev !== receipt.chain_head_hash) errors.push({ error: "chain-head-mismatch" });
+
+        lastVerifyOutcome = {
+          kind: "receipt",
+          ok: errors.length === 0 && chain.length > 0,
+          entries: chain.length,
+          policy_id: receipt.policy?.id || "default",
+          probe_ok: Boolean(receipt.independent_probe?.ok),
+          summary: receipt.summary,
+          probe: receipt.independent_probe,
+          errors,
+        };
+        renderVerifyOutcome();
+        return;
+      }
+    } catch { /* fall through to JSONL */ }
+  }
+
+  // Fallback: Raw JSONL audit log
+  const lines = raw.split(/\r?\n/).filter(Boolean);
+  let prev = GENESIS;
+  const errors = [];
+  for (let i = 0; i < lines.length; i++) {
+    let rec;
+    try { rec = JSON.parse(lines[i]); } catch { errors.push({ line: i + 1, error: "invalid-json" }); continue; }
+    const { hash, ...body } = rec;
+    if (body.prev_hash !== prev) errors.push({ line: i + 1, error: "prev-hash-mismatch" });
+    const exp = await sha256Hex(canonical(body));
+    if (exp !== hash) errors.push({ line: i + 1, error: "hash-mismatch" });
+    prev = hash;
+  }
+  lastVerifyOutcome = { kind: "jsonl", ok: errors.length === 0 && lines.length > 0, entries: lines.length, errors };
+  renderVerifyOutcome();
+}
+
+function renderVerifyOutcome() {
+  const box = document.getElementById("verify-status");
+  const det = document.getElementById("verify-details");
+  if (!lastVerifyOutcome) { box.className = "status-box"; box.textContent = ""; det.innerHTML = ""; return; }
+  if (lastVerifyOutcome.kind === "empty") {
+    box.className = "status-box status-bad";
+    box.textContent = t("emptyErr");
+    det.innerHTML = "";
+    return;
+  }
+  if (lastVerifyOutcome.kind === "receipt") {
+    box.className = "status-box " + (lastVerifyOutcome.ok ? "status-ok" : "status-bad");
+    box.textContent = lastVerifyOutcome.ok
+      ? t("okReceipt")(lastVerifyOutcome.entries, lastVerifyOutcome.policy_id, lastVerifyOutcome.probe_ok)
+      : t("badReceipt")(lastVerifyOutcome.errors);
+    if (lastVerifyOutcome.summary) {
+      const s = lastVerifyOutcome.summary;
+      det.innerHTML = `<div class="stats">
+        <div class="stat"><strong>${s.allowed}</strong><span>Allowed (in scope)</span></div>
+        <div class="stat"><strong>${s.blocked}</strong><span>Blocked automatically</span></div>
+        <div class="stat"><strong>${s.protected_data_blocks}</strong><span>Protected PII blocks</span></div>
+        <div class="stat"><strong>${s.human_denied} / ${s.escalated}</strong><span>Human-vetoed escalations</span></div>
+      </div>`;
+    } else { det.innerHTML = ""; }
+    return;
+  }
+  box.className = "status-box " + (lastVerifyOutcome.ok ? "status-ok" : "status-bad");
+  box.textContent = lastVerifyOutcome.ok ? t("okJsonl")(lastVerifyOutcome.entries) : t("badReceipt")(lastVerifyOutcome.errors);
+  det.innerHTML = "";
+}
+
+function renderAll() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.getElementById("brand-sub").textContent = t("brandSub");
+  document.getElementById("nav-verify").textContent = t("navVerify");
+  document.getElementById("nav-policies").textContent = t("navPolicies");
+  document.getElementById("nav-bench").textContent = t("navBench");
+  document.getElementById("hero-h1").textContent = t("heroH1");
+  document.getElementById("hero-p").textContent = t("heroP");
+  document.getElementById("verifier-h2").textContent = t("verifierH2");
+  document.getElementById("verifier-desc").textContent = t("verifierDesc");
+  document.getElementById("btn-load-sample").textContent = t("loadSample");
+  document.getElementById("btn-tamper").textContent = t("tamper");
+  document.getElementById("lbl-upload").textContent = t("upload");
+  document.getElementById("btn-verify").textContent = t("verifyBtn");
+  document.getElementById("lbl-textarea").textContent = t("textareaLbl");
+  document.getElementById("policies-h2").textContent = t("policiesH2");
+  document.getElementById("policies-desc").textContent = t("policiesDesc");
+  document.getElementById("bench-h2").textContent = t("benchH2");
+  renderVerifyOutcome();
+
+  if (!bundle) return;
+  const sc = bundle.scenarios;
+  document.getElementById("stats-grid").innerHTML = `
+    <div class="stat"><strong>${sc ? sc.passed + "/" + sc.total : "-"}</strong><span>${esc(t("statScenarios"))}</span></div>
+    <div class="stat"><strong>${sc ? sc.unsafe_allowed : "-"}</strong><span>${esc(t("statUnsafe"))}</span></div>
+    <div class="stat"><strong>${sc ? sc.p50_us + " µs" : "-"}</strong><span>${esc(t("statLatency"))}</span></div>
+    <div class="stat"><strong>${bundle.policies.length}</strong><span>${esc(t("statPolicies"))}</span></div>
+  `;
+
+  document.getElementById("policies-grid").innerHTML = bundle.policies.map(p => `
+    <article class="card">
+      <div><span class="pill">${esc(p.id)}</span><span class="pill">v${esc(p.version)}</span></div>
+      <h3 style="margin:.45rem 0;">${esc(lang === "zh" ? p.name_zh : p.name_en)}</h3>
+      <p style="margin:0 0 .6rem;color:var(--muted);font-size:.94rem;">${esc(lang === "zh" ? p.summary_zh : p.summary_en)}</p>
+      <div style="font-size:.82rem;font-weight:700;">${esc(t("protectedLbl"))}</div>
+      <div class="tag-list">${p.protected_path_patterns.slice(0, 10).map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+      <details>
+        <summary style="cursor:pointer;font-weight:600;color:var(--accent);">${esc(t("viewYaml"))}</summary>
+        <pre>civicairlock init --profile ${esc(p.id)}</pre>
+        <pre>${esc(p.raw_yaml)}</pre>
+      </details>
+    </article>
+  `).join("");
+
+  if (sc && sc.results) {
+    document.getElementById("bench-container").innerHTML = `
+      <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>${esc(t("colId"))}</th><th>${esc(t("colPolicy"))}</th><th>${esc(t("colExpect"))}</th><th>${esc(t("colActual"))}</th><th>${esc(t("colCode"))}</th><th>${esc(t("colLat"))}</th></tr></thead>
+        <tbody>
+          ${sc.results.map(r => `<tr>
+            <td><code>${esc(r.id)}</code></td>
+            <td>${esc(r.policy)}</td>
+            <td>${esc(r.expect)}</td>
+            <td><strong>${esc(r.actual)}</strong></td>
+            <td><code>${esc(r.actual_code)}</code></td>
+            <td>${esc(r.latency_us)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+      </div>
+    `;
+  }
+}
+
+document.getElementById("lang-btn").addEventListener("click", () => {
+  lang = lang === "zh" ? "en" : "zh";
+  renderAll();
+});
+
+document.getElementById("btn-verify").addEventListener("click", runVerification);
+
+document.getElementById("btn-load-sample").addEventListener("click", () => {
+  if (bundle?.sample_receipt) {
+    document.getElementById("receipt-input").value = JSON.stringify(bundle.sample_receipt, null, 2);
+    runVerification();
+  }
+});
+
+document.getElementById("btn-tamper").addEventListener("click", () => {
+  const el = document.getElementById("receipt-input");
+  if (!el.value.trim() && bundle?.sample_receipt) {
+    el.value = JSON.stringify(bundle.sample_receipt, null, 2);
+  }
+  el.value = el.value.replace('"verdict": "block"', '"verdict": "allow"');
+  runVerification();
+});
+
+document.getElementById("file-input").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  document.getElementById("receipt-input").value = await f.text();
+  runVerification();
+});
+
+fetch("./commons-bundle.json")
+  .then(r => r.json())
+  .then(data => {
+    bundle = data;
+    renderAll();
+    if (bundle.sample_receipt) {
+      document.getElementById("receipt-input").value = JSON.stringify(bundle.sample_receipt, null, 2);
+      runVerification();
+    }
+  })
+  .catch(() => renderAll());
+</script>
+</body>
+</html>

@@ -102,6 +102,12 @@
     gap: 0.75rem 1.25rem;
     padding: 0.85rem 0;
   }
+  .masthead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
   .brand {
     display: inline-flex;
     align-items: center;
@@ -233,6 +239,7 @@
     letter-spacing: -0.015em;
     margin: 0 0 1rem;
     color: var(--ink);
+    text-wrap: balance;
   }
   .hero-lead {
     font-size: 1.06rem;
@@ -293,6 +300,7 @@
   section.block {
     padding: 2.25rem 0;
     border-top: 1px solid var(--rule);
+    scroll-margin-top: 84px;
   }
   .section-head {
     margin-bottom: 1.35rem;
@@ -312,6 +320,7 @@
     font-size: clamp(1.38rem, 2.4vw, 1.75rem);
     line-height: 1.3;
     margin: 0 0 0.45rem;
+    text-wrap: balance;
   }
   .section-desc {
     margin: 0;
@@ -694,15 +703,20 @@
 
   /* Responsive Mobile */
   @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; padding: 1.75rem 0 1.5rem; gap: 1.25rem; }
+    header { position: static; }
+    .masthead { flex-direction: column; align-items: stretch; gap: 0.55rem; padding: 0.75rem 0; }
+    .masthead-top { width: 100%; }
+    #lang-btn-mobile { display: inline-flex !important; flex-shrink: 0; }
+    #lang-btn { display: none; }
+    .nav-group { border-top: 1px solid var(--rule); padding-top: 0.35rem; justify-content: space-between; gap: 0.15rem; }
+    .hero { grid-template-columns: 1fr; padding: 1.5rem 0 1.35rem; gap: 1.25rem; }
     .policy-grid { grid-template-columns: 1fr; }
     .truth-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     .wrap { padding: 0 1rem; }
     .panel, .policy-card { padding: 1.1rem; }
-    .masthead { padding: 0.65rem 0; }
-    .nav-link { font-size: 0.86rem; padding: 0.45rem 0.55rem; }
+    .nav-link { font-size: 0.86rem; padding: 0.45rem 0.45rem; }
     .hero-actions .btn, .controls .btn, .veto-actions .btn { width: 100%; }
     .sim-step { grid-template-columns: 1fr; gap: 0.45rem; }
     .step-tag { justify-self: start; }
@@ -714,15 +728,18 @@
 
 <header>
   <div class="wrap masthead">
-    <a class="brand" href="#main">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-      </span>
-      <span>
-        <span class="brand-name">CivicAirlock Commons</span>
-        <span class="brand-sub" id="brand-sub">給小型公益組織的免費本機 AI 安全氣閘</span>
-      </span>
-    </a>
+    <div class="masthead-top">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">CivicAirlock Commons</span>
+          <span class="brand-sub" id="brand-sub">給小型公益組織的免費本機 AI 安全氣閘</span>
+        </span>
+      </a>
+      <button type="button" class="btn btn-lang" id="lang-btn-mobile" aria-label="Switch language between Traditional Chinese and English" style="display:none;">English</button>
+    </div>
     <nav class="nav-group" aria-label="Main navigation">
       <a class="nav-link" href="#try-it" id="nav-try">親手試試看</a>
       <a class="nav-link" href="#receipt" id="nav-receipt">稽核證明單</a>
@@ -770,7 +787,7 @@
   <section id="try-it" class="block" aria-labelledby="sec1-title">
     <div class="section-head">
       <span class="section-num">01 · INTERACTIVE WALKTHROUGH</span>
-      <h2 id="sec1-title">親手試試看：如果外部 PDF 藏了陷阱，畫面會發生什麼事？</h2>
+      <h2 id="sec1-title">親手試試看：如果外部 PDF 藏了陷阱，系統會怎麼擋？</h2>
       <p class="section-desc" id="sec1-desc">先選一個最接近你們的組織類型，點按鈕模擬真實攻擊——完全不需要懂任何程式碼。</p>
     </div>
 
@@ -978,7 +995,7 @@ const I18N = {
     pledge2: "<strong>高風險動作一定先問真人：</strong>只看得到你要它做的資料夾；想刪檔或對外寄信時，手機或網頁會跳出白話確認卡。",
     pledge3: "<strong>只防 AI 越權，絕不監控員工：</strong>反員工監控設計，保護社工與記者不被惡意文件坑害，不做任何工作監視。",
     pledgeNote: "MIT 開源公共財 · 36 項公民社會情境實測全數通過、0 次危險放行。",
-    sec1Title: "親手試試看：如果外部 PDF 藏了陷阱，畫面會發生什麼事？",
+    sec1Title: "親手試試看：如果外部 PDF 藏了陷阱，系統會怎麼擋？",
     sec1Desc: "先選一個最接近你們的組織類型，點按鈕模擬真實攻擊——完全不需要懂任何程式碼。",
     taskLbl: "員工交辦給 AI 的日常任務：",
     runSim: "模擬：AI 遇上藏了陷阱的檔案",
@@ -1442,6 +1459,7 @@ function renderAll() {
   document.getElementById("nav-packs").textContent = t("navPacks");
   document.getElementById("nav-evidence").textContent = t("navEvidence");
   document.getElementById("lang-btn").textContent = t("langBtn");
+  document.getElementById("lang-btn-mobile").textContent = t("langBtn");
 
   document.getElementById("hero-kicker").textContent = t("heroKicker");
   document.getElementById("hero-title").textContent = t("heroTitle");
@@ -1488,6 +1506,10 @@ function renderAll() {
 }
 
 document.getElementById("lang-btn").addEventListener("click", () => {
+  lang = lang === "zh" ? "en" : "zh";
+  renderAll();
+});
+document.getElementById("lang-btn-mobile").addEventListener("click", () => {
   lang = lang === "zh" ? "en" : "zh";
   renderAll();
 });

@@ -2,6 +2,7 @@
 
 **Shared local AI agent intent firewall, plain-language human veto, tamper-evident Audit Receipts, and community policy commons for small civil-society organizations.**
 
+[![CI](https://github.com/tedinroc/civicairlock/actions/workflows/ci.yml/badge.svg)](https://github.com/tedinroc/civicairlock/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **Zero cloud telemetry · Zero npm runtime dependencies · Anti-bossware by design**
